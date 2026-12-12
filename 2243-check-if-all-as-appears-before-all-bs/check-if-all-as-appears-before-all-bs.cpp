@@ -2,7 +2,6 @@ class Solution {
 public:
     bool checkString(string s) {
 
-        int firstA = -1;
         int firstB = -1;
         int lastA = -1;
        
@@ -14,12 +13,7 @@ public:
                 break;
             }
         }
-        for(int j = 0; j < n; j++){
-            if(s[j] == 'a'){
-                firstA = j;
-                break;
-            }
-        }
+       
         for(int i = n-1; i >= 0; i--){
             if(s[i] == 'a'){
                 lastA = i;
@@ -27,9 +21,8 @@ public:
             }
         }
         
-        if(firstA == -1 || firstB == -1) return true;
-        if(firstA < firstB && lastA < firstB) return true;
+        if(lastA == -1 || firstB == -1) return true;
 
-        return false;
+        return lastA < firstB;
     }
 };
